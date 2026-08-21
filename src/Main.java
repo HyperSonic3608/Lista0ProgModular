@@ -1,54 +1,41 @@
-// Davi Sollar - Exercício 2 - Lista 0 - Programação Modular - PUC Minas
-
 import java.util.Scanner;
 
 public class Main {
-    static int maior(int[] vetor) {
-        int maior = Integer.MIN_VALUE;
-
-        for (int numero : vetor) {
-            if (maior < numero) maior = numero;
-        }
-
-        return maior;
-    }
-
-    static int menor(int[] vetor) {
-        int menor = Integer.MAX_VALUE;
-
-        for (int numero : vetor) {
-            if (menor > numero) menor = numero;
-        }
-
-        return menor;
-    }
-
-    static boolean dentroDoIntervalo(int numero, int extremoMenor, int extremoMaior){
-        return extremoMenor <= numero && numero <= extremoMaior;
-    }
-
-    static boolean divisivel(int dividendo, int divisor) {
-        return dividendo % divisor == 0;
-    }
-
     static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
-        int[] numeros = new int[3];
+        String[] tabela = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"};
+        for (int i = 0; i < 15; i++) {
+            int m = entrada.nextInt();
+            int n = entrada.nextInt();
 
-        System.out.println("Digite três números inteiros:");
-        for (int i = 0; i < 3; i++) {
-            numeros[i] = entrada.nextInt();
+            if (0 > n || n > 20 || 0 > m || m > 20 || m == n) {
+                System.out.println("Placar inválido!\nDigite novamente");
+                i--;
+                continue;
+            }
+
+            boolean primeiroGanhou = m > n;
+
+            int pulo = 16, desvio = 14;
+
+            if (i < 8) {
+                pulo = 2;
+                desvio = 0;
+            }
+            else if (i < 12) {
+                pulo = 4;
+                desvio = 8;
+            }
+            else if (i < 14) {
+                pulo = 8;
+                desvio = 12;
+            }
+
+            if (!primeiroGanhou) {
+                tabela[pulo * (i-desvio)] = tabela[pulo * (i-desvio) + (pulo/2)];
+            }
         }
 
-        int maior = maior(numeros);
-        int menor = menor(numeros);
-        boolean dentroDoIntervalo = dentroDoIntervalo(numeros[0], numeros[1], numeros[2]);
-        boolean divisivel = divisivel(numeros[0], numeros[1]) && divisivel(numeros[0], numeros[2]);
-
-        System.out.println("Maior: " + maior);
-        System.out.println("Menor: " + menor);
-        System.out.println(numeros[0] + " está dentro do intervalo [" + numeros[1] + "," + numeros[2] + "]? " + (dentroDoIntervalo ? "sim" : "não"));
-        System.out.println(numeros[0] + " está fora do intervalo [" + numeros[1] + "," + numeros[2] + "]? " + (dentroDoIntervalo ? "não" : "sim"));
-        System.out.println(numeros[0] + " é divisível por " + numeros[1] + " e por " + numeros[2] + "? " + (divisivel ? "sim" : "não"));
+        System.out.println(tabela[0]);
     }
 }
