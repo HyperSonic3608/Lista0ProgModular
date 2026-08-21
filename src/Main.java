@@ -1,54 +1,48 @@
-// Davi Sollar - Exercício 2 - Lista 0 - Programação Modular - PUC Minas
+// Davi Sollar - Exercício 3 - Lista 0 - Programação Modular - PUC Minas
 
 import java.util.Scanner;
 
 public class Main {
-    static int maior(int[] vetor) {
-        int maior = Integer.MIN_VALUE;
+    static String[] intersecao(String[] vetor1, String[] vetor2) {
+        String[] resultado = new String[vetor1.length > vetor2.length ? vetor1.length : vetor2.length];
+        int indiceResultado = 0;
 
-        for (int numero : vetor) {
-            if (maior < numero) maior = numero;
+        for (int i = 0; i < vetor1.length; i++) {
+            for (int j = 0; j < vetor2.length; j++) {
+                if (vetor1[i].equals(vetor2[j])) {
+                    resultado[indiceResultado] = vetor1[i];
+                    indiceResultado++;
+                    j = vetor2.length;
+                }
+            }
         }
 
-        return maior;
-    }
-
-    static int menor(int[] vetor) {
-        int menor = Integer.MAX_VALUE;
-
-        for (int numero : vetor) {
-            if (menor > numero) menor = numero;
-        }
-
-        return menor;
-    }
-
-    static boolean dentroDoIntervalo(int numero, int extremoMenor, int extremoMaior){
-        return extremoMenor <= numero && numero <= extremoMaior;
-    }
-
-    static boolean divisivel(int dividendo, int divisor) {
-        return dividendo % divisor == 0;
+        return resultado;
     }
 
     static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
-        int[] numeros = new int[3];
 
-        System.out.println("Digite três números inteiros:");
-        for (int i = 0; i < 3; i++) {
-            numeros[i] = entrada.nextInt();
+        System.out.println("Digite o número de alunos:");
+        int n = entrada.nextInt();
+        entrada.nextLine();
+
+        String[] modular = new String[n];
+        String[] calculo = new String[n];
+
+        System.out.println("\nDigite o número de matrícula dos alunos de Programação Modular:");
+        for (int i = 0; i < n; i++) {
+            modular[i] = entrada.nextLine();
         }
 
-        int maior = maior(numeros);
-        int menor = menor(numeros);
-        boolean dentroDoIntervalo = dentroDoIntervalo(numeros[0], numeros[1], numeros[2]);
-        boolean divisivel = divisivel(numeros[0], numeros[1]) && divisivel(numeros[0], numeros[2]);
+        System.out.println("\nDigite o número de matrícula dos alunos de Cálculo:");
+        for (int i = 0; i < n; i++) {
+            calculo[i] = entrada.nextLine();
+        }
 
-        System.out.println("Maior: " + maior);
-        System.out.println("Menor: " + menor);
-        System.out.println(numeros[0] + " está dentro do intervalo [" + numeros[1] + "," + numeros[2] + "]? " + (dentroDoIntervalo ? "sim" : "não"));
-        System.out.println(numeros[0] + " está fora do intervalo [" + numeros[1] + "," + numeros[2] + "]? " + (dentroDoIntervalo ? "não" : "sim"));
-        System.out.println(numeros[0] + " é divisível por " + numeros[1] + " e por " + numeros[2] + "? " + (divisivel ? "sim" : "não"));
+        String[] intersecao = intersecao(modular, calculo);
+
+        System.out.println("\nAlunos matriculados nas duas turmas:");
+        for (String matricula : intersecao) if(matricula != null) System.out.println(matricula);
     }
 }
