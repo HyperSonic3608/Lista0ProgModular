@@ -1,18 +1,25 @@
-// Davi Sollar - Exercício 3 - Lista 0 - Programação Modular - PUC Minas
+// Davi Sollar - Exercício 4 - Lista 0 - Programação Modular - PUC Minas
 
 import java.util.Scanner;
 
 public class Main {
-    static String[] intersecao(String[] vetor1, String[] vetor2) {
-        String[] resultado = new String[vetor1.length > vetor2.length ? vetor1.length : vetor2.length];
+    static String[] uniao(String[] vetor1, String[] vetor2) {
+        String[] resultado = new String[vetor1.length + vetor2.length];
         int indiceResultado = 0;
 
-        for (int i = 0; i < vetor1.length; i++) {
-            for (int j = 0; j < vetor2.length; j++) {
-                if (vetor1[i].equals(vetor2[j])) {
-                    resultado[indiceResultado] = vetor1[i];
-                    indiceResultado++;
-                    j = vetor2.length;
+        for (String valorVetor1 : vetor1) {
+            resultado[indiceResultado] = valorVetor1;
+            indiceResultado++;
+        }
+
+        for (String valorVetor2 : vetor2) {
+            resultado[indiceResultado] = valorVetor2;
+            indiceResultado++;
+            for (int i = 0; i < indiceResultado-1; i++) {
+                if (valorVetor2.equals(resultado[i])){
+                    indiceResultado--;
+                    resultado[indiceResultado] = null;
+                    i = indiceResultado;
                 }
             }
         }
@@ -23,26 +30,31 @@ public class Main {
     static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
 
-        System.out.println("Digite o número de alunos:");
+        System.out.println("Digite o tamanho do vetor X:");
         int n = entrada.nextInt();
         entrada.nextLine();
 
-        String[] modular = new String[n];
-        String[] calculo = new String[n];
+        String[] x = new String[n];
 
-        System.out.println("\nDigite o número de matrícula dos alunos de Programação Modular:");
+        System.out.println("\nDigite os valores do vetor X:");
         for (int i = 0; i < n; i++) {
-            modular[i] = entrada.nextLine();
+            x[i] = entrada.nextLine();
         }
 
-        System.out.println("\nDigite o número de matrícula dos alunos de Cálculo:");
-        for (int i = 0; i < n; i++) {
-            calculo[i] = entrada.nextLine();
+        System.out.println("\nDigite o tamanho do vetor Y:");
+        int m = entrada.nextInt();
+        entrada.nextLine();
+
+        String[] y = new String[m];
+
+        System.out.println("\nDigite os valores do vetor Y:");
+        for (int i = 0; i < m; i++) {
+            y[i] = entrada.nextLine();
         }
 
-        String[] intersecao = intersecao(modular, calculo);
+        String[] z = uniao(x, y);
 
-        System.out.println("\nAlunos matriculados nas duas turmas:");
-        for (String matricula : intersecao) if(matricula != null) System.out.println(matricula);
+        System.out.println("\nUnião dos vetores:");
+        for (String valorUniao : z) if(valorUniao != null) System.out.println(valorUniao);
     }
 }
