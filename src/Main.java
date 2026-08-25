@@ -1,60 +1,42 @@
-// Davi Sollar - Exercício 4 - Lista 0 - Programação Modular - PUC Minas
+// Davi Sollar - Exercício 5 - Lista 0 - Programação Modular - PUC Minas
 
 import java.util.Scanner;
 
 public class Main {
-    static String[] uniao(String[] vetor1, String[] vetor2) {
-        String[] resultado = new String[vetor1.length + vetor2.length];
-        int indiceResultado = 0;
-
-        for (String valorVetor1 : vetor1) {
-            resultado[indiceResultado] = valorVetor1;
-            indiceResultado++;
-        }
-
-        for (String valorVetor2 : vetor2) {
-            resultado[indiceResultado] = valorVetor2;
-            indiceResultado++;
-            for (int i = 0; i < indiceResultado-1; i++) {
-                if (valorVetor2.equals(resultado[i])){
-                    indiceResultado--;
-                    resultado[indiceResultado] = null;
-                    i = indiceResultado;
-                }
-            }
-        }
-
-        return resultado;
-    }
-
     static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
 
-        System.out.println("Digite o tamanho do vetor X:");
-        int n = entrada.nextInt();
+        int idadeMaior = 0;
+        int idadeMenor = 2026;
+        int individuos = 0;
+
+        System.out.println("Digite as informações do habitante:");
+        System.out.print("Idade: ");
+        int idade = entrada.nextInt();
         entrada.nextLine();
 
-        String[] x = new String[n];
+        while (idade != -1) {
+            System.out.print("Sexo: ");
+            char sexo = entrada.nextLine().charAt(0);
 
-        System.out.println("\nDigite os valores do vetor X:");
-        for (int i = 0; i < n; i++) {
-            x[i] = entrada.nextLine();
+            System.out.print("Cor dos olhos: ");
+            String olhos = entrada.nextLine();
+
+            System.out.print("Cor dos cabelos: ");
+            String cabelos = entrada.nextLine();
+
+            if (idade > idadeMaior) idadeMaior = idade;
+            if (idade < idadeMenor) idadeMenor = idade;
+            if (sexo == 'F' && idade >= 18 && idade <= 35 && olhos.equals("verdes") && cabelos.equals("louros")) individuos++;
+
+            System.out.println("Digite as informações do habitante:");
+            System.out.print("Idade: ");
+            idade = entrada.nextInt();
+            entrada.nextLine();
         }
 
-        System.out.println("\nDigite o tamanho do vetor Y:");
-        int m = entrada.nextInt();
-        entrada.nextLine();
-
-        String[] y = new String[m];
-
-        System.out.println("\nDigite os valores do vetor Y:");
-        for (int i = 0; i < m; i++) {
-            y[i] = entrada.nextLine();
-        }
-
-        String[] z = uniao(x, y);
-
-        System.out.println("\nUnião dos vetores:");
-        for (String valorUniao : z) if(valorUniao != null) System.out.println(valorUniao);
+        System.out.println("Maior idade entre os habitantes: " + idadeMaior);
+        System.out.println("Menor idade entre os habitantes: " + idadeMenor);
+        System.out.println("Quantidade de indivíduos do sexo feminino cuja idade está entre 18 e 35 anos inclusive e que tenham olhos verdes e cabelos louros: " + individuos);
     }
 }
